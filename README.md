@@ -20,9 +20,8 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 
 官方制品统一发布在：
 
-```text
-https://github.com/Anyinstaller/client-backend-marketplace/releases
-```
+- Release：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/components-v0.1.0>
+- 标签：`components-v0.1.0`
 
 ## 目录字段
 
