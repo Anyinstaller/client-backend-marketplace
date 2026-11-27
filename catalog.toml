@@ -1,0 +1,57 @@
+schema = 1
+updated = "2026-11-26"
+
+[marketplace]
+name = "Anyinstaller Client & Backend Marketplace"
+description = "AIP v1 clients, backends, and stubs distributed through GitHub Releases."
+homepage = "https://github.com/Anyinstaller/client-backend-marketplace"
+contribute = "https://github.com/Anyinstaller/client-backend-marketplace/blob/main/CONTRIBUTING.md"
+
+[[components]]
+id = "official-voidclient"
+name = "Void Client"
+kind = "client"
+version = "0.1.0"
+repository = "Anyinstaller/client-backend-marketplace"
+release_tag = "components-v0.1.0"
+asset = "voidclient-windows-x64.zip"
+sha256 = "9282651a3b110b9e08d8226550a97bf10914a9e49586bb881f4836447d7d57e5"
+license = "MPL-2.0"
+homepage = "https://github.com/Anyinstaller/voidclient"
+source_repository = "Anyinstaller/voidclient"
+executable = "client.exe"
+assets_dir = "assets"
+official = true
+description = "官方 AIP v1 安装界面，使用 PySide6、Qt Quick 与 RinUI。"
+
+[[components]]
+id = "official-voidbackend"
+name = "Void Backend"
+kind = "backend"
+version = "0.1.0"
+repository = "Anyinstaller/client-backend-marketplace"
+release_tag = "components-v0.1.0"
+asset = "voidbackend-windows-x64.zip"
+sha256 = "9d116f90a8afd6ed5bd636cd1f9860d0e7f09db5dab38f4d3d344448a5cf8eef"
+license = "MPL-2.0"
+homepage = "https://github.com/Anyinstaller/voidbackend"
+source_repository = "Anyinstaller/voidbackend"
+executable = "backend.exe"
+official = true
+description = "官方 AIP v1 安装执行器，负责安全解压、事务提交与快捷方式创建。"
+
+[[components]]
+id = "official-stub"
+name = "Void Stub"
+kind = "stub"
+version = "0.1.0"
+repository = "Anyinstaller/client-backend-marketplace"
+release_tag = "components-v0.1.0"
+asset = "stub-windows-x64.zip"
+sha256 = "337e05be8a2b2381c67a3e03ca8b0abf5aaff650984ce577f400d436dffad4fa"
+license = "MIT"
+homepage = "https://github.com/Anyinstaller/stub"
+source_repository = "Anyinstaller/stub"
+executable = "stub.exe"
+official = true
+description = "Anyinstaller 官方单文件入口 stub。发布构建必须另行使用 Authenticode 签名流程。"
