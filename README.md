@@ -20,8 +20,9 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 
 官方制品统一发布在：
 
-- Release：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/components-v0.1.0>
-- 标签：`components-v0.1.0`
+- 初始组件包：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/components-v0.1.0>
+- Void Client 0.1.1：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/voidclient-v0.1.1>
+- 当前客户端包含 RinUI 文件夹选择器、精简 Qt Widgets 运行时与更快的启动路径。
 
 ## 目录字段
 
