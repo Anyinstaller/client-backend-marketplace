@@ -5,7 +5,7 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 - 市场索引：`https://cdn.jsdelivr.net/gh/Anyinstaller/client-backend-marketplace@main/catalog.toml`
 - 发布源：GitHub Release
 - 索引格式：TOML
-- 完整性：每个 ZIP 必须提供 SHA-256
+- 完整性：每个 latest Release 必须提供 `SHA256SUMS.txt` 或等价的 SHA-256 清单
 - 许可证：每个组件必须声明 SPDX 许可证表达式
 
 ## 官方组件
@@ -22,8 +22,7 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 
 - 初始组件包：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/components-v0.1.0>
 - Void Client 0.1.1：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/voidclient-v0.1.1>
-- 统一图标与多语言版本：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/components-v0.1.2>
-- 当前组件包包含统一 Anyinstaller 图标、文件夹选择器、精简 Qt Widgets 运行时和更快的启动路径。
+- 官方组件分别发布在 `voidclient`、`voidbackend` 和 `stub` 仓库的 Release 中，市场始终读取各自 latest Release。
 
 ## 目录字段
 
@@ -34,11 +33,9 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 | `id` | 全局唯一、稳定的组件标识 |
 | `name` | 展示名称 |
 | `kind` | `client`、`backend` 或 `stub` |
-| `version` | 组件版本 |
-| `repository` | 存放 Release 的 GitHub 仓库，格式 `owner/repo` |
-| `release_tag` | GitHub Release 标签 |
-| `asset` | Release ZIP 文件名 |
-| `sha256` | ZIP 的 64 位 SHA-256 |
+| `repository` | 组件自己的 GitHub 仓库，格式 `owner/repo` |
+| `asset` | 最新 Release 中的 ZIP 文件名 |
+| `checksum_asset` | latest Release 中的 SHA-256 清单文件名 |
 | `license` | 开源许可证，例如 `MIT`、`Apache-2.0`、`MPL-2.0` |
 | `homepage` | 组件主页 |
 | `source_repository` | 源码仓库，格式 `owner/repo` |
@@ -47,11 +44,13 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 | `official` | 是否官方组件 |
 | `description` | 简短中文说明 |
 
-下载 URL 由客户端按以下规则构造：
+目录不填写组件版本或固定 Release 标签。下载 URL 始终使用 GitHub 的 latest Release：
 
 ```text
-https://github.com/{repository}/releases/download/{release_tag}/{asset}
+https://github.com/{repository}/releases/latest/download/{asset}
 ```
+
+发布新 Release 后无需修改目录版本号。
 
 中国大陆出口 IP 可启用 GitHub 加速前缀，例如：
 
@@ -59,7 +58,7 @@ https://github.com/{repository}/releases/download/{release_tag}/{asset}
 https://gh.meali.top/https://github.com/.../releases/download/...
 ```
 
-加速失败时客户端会回退到 GitHub 直连；无论是否加速，都必须通过目录中的 SHA-256 校验。
+加速失败时客户端会回退到 GitHub 直连；无论是否加速，客户端都会读取 latest Release 的 SHA-256 清单并校验 ZIP。
 
 ## 官方组件打包
 

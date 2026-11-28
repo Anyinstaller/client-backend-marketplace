@@ -60,7 +60,7 @@ Get-FileHash .\my-component-windows-x64.zip -Algorithm SHA256
 下载地址必须能被构造成：
 
 ```text
-https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>
+https://github.com/<owner>/<repo>/releases/latest/download/<asset>
 ```
 
 ## 5. 添加目录条目
@@ -72,11 +72,9 @@ https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>
 id = "your-client"
 name = "Your Client"
 kind = "client"
-version = "1.2.0"
 repository = "your-name/your-client"
-release_tag = "v1.2.0"
 asset = "my-client-windows-x64.zip"
-sha256 = "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF"
+checksum_asset = "SHA256SUMS.txt"
 license = "MIT"
 homepage = "https://github.com/your-name/your-client"
 source_repository = "your-name/your-client"
@@ -93,8 +91,8 @@ description = "AIP v1 compatible client."
 请确保：
 
 - `id` 不与现有组件冲突。
-- `version`、`release_tag` 和 ZIP 实际内容一致。
-- SHA-256 与实际资产一致。
+- ZIP 资产名在后续 Release 中保持稳定。
+- `SHA256SUMS.txt` 包含当前 ZIP 的正确 SHA-256；GitHub Release 必须是最新 Release。
 - 许可证真实有效，并允许再分发二进制。
 - 描述不包含误导性“官方”声明；只有 Anyinstaller 维护者可以设置 `official = true`。
 - 制品不含路径穿越、加密条目、符号链接或设备文件。
