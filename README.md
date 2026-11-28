@@ -18,11 +18,13 @@ Anyinstaller 打包器使用的客户端、后端与 stub 市场目录。目录�
 | Void Backend | backend | MPL-2.0 | [Anyinstaller/voidbackend](https://github.com/Anyinstaller/voidbackend) |
 | Void Stub | stub | MIT | [Anyinstaller/stub](https://github.com/Anyinstaller/stub) |
 
-官方制品统一发布在：
+官方组件分别发布在各自仓库：
 
-- 初始组件包：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/components-v0.1.0>
-- Void Client 0.1.1：<https://github.com/Anyinstaller/client-backend-marketplace/releases/tag/voidclient-v0.1.1>
-- 官方组件分别发布在 `voidclient`、`voidbackend` 和 `stub` 仓库的 Release 中，市场始终读取各自 latest Release。
+- Void Client：<https://github.com/Anyinstaller/voidclient/releases>
+- Void Backend：<https://github.com/Anyinstaller/voidbackend/releases>
+- Void Stub：<https://github.com/Anyinstaller/stub/releases>
+
+市场始终读取各仓库的 latest Release，不在目录中记录版本号、Release 标签或固定 SHA。
 
 ## 目录字段
 
@@ -72,7 +74,7 @@ https://gh.meali.top/https://github.com/.../releases/download/...
 - `voidclient`：PyInstaller onedir，归档为 `client.exe + assets/`
 - `stub`：`target/release/stub.exe`
 
-输出位于 `dist/`，并生成 `SHA256SUMS.txt`。上传 Release 后，将 ZIP 哈希写入 `catalog.toml`。
+输出位于 `dist/`，并生成 `SHA256SUMS.txt`。把 ZIP 和校验文件上传到对应组件仓库的 Release 即可，无需更新目录中的版本或哈希。
 
 ## 贡献
 
@@ -82,7 +84,7 @@ https://gh.meali.top/https://github.com/.../releases/download/...
 - 后端（backend）必须提供 AIP v1 兼容的 `backend.exe`。
 - 制品必须是普通 ZIP，不允许路径穿越、加密条目或符号链接。
 - 组件必须声明实际使用的开源许可证，并保证有权分发二进制。
-- 提交只修改 `catalog.toml`，制品放在你自己的 GitHub Release 中，或经维护者同意后发布到本仓库 Release。
+- 提交只修改 `catalog.toml`，制品与 `SHA256SUMS.txt` 放在组件自己的 GitHub Release 中。
 
 ## 安全
 
