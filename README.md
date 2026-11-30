@@ -71,7 +71,7 @@ https://gh.meali.top/https://github.com/.../releases/download/...
 脚本会构建：
 
 - `voidbackend`：`target/release/backend.exe`
-- `voidclient`：PyInstaller onedir，归档为 `client.exe + assets/`
+- `voidclient`：Rust + Rune 单文件客户端，归档为 `client.exe`
 - `stub`：`target/release/stub.exe`
 
 输出位于 `dist/`，并生成 `SHA256SUMS.txt`。把 ZIP 和校验文件上传到对应组件仓库的 Release 即可，无需更新目录中的版本或哈希。

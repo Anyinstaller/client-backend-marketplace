@@ -37,7 +37,6 @@ New-Item -ItemType Directory -Force -Path $BackendStage, $ClientStage, $StubStag
 Copy-Item -LiteralPath (Join-Path $Workspace "voidbackend/target/release/backend.exe") -Destination $BackendStage
 Copy-Item -LiteralPath (Join-Path $Workspace "stub/target/release/stub.exe") -Destination $StubStage
 Copy-Item -LiteralPath (Join-Path $Workspace "voidclient/dist/client/client.exe") -Destination $ClientStage
-Copy-Item -LiteralPath (Join-Path $Workspace "voidclient/dist/client/assets") -Destination $ClientStage -Recurse
 
 $BackendZip = Join-Path $Output "voidbackend-windows-x64.zip"
 $ClientZip = Join-Path $Output "voidclient-windows-x64.zip"
