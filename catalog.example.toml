@@ -20,7 +20,7 @@ license = "MIT"
 homepage = "https://github.com/example/example-client"
 source_repository = "example/example-client"
 executable = "client.exe"
-assets_dir = "assets"
+# assets_dir = "assets"  # Optional: only for clients with external runtime assets
 official = false
 description = "Example AIP v1 client package."
 

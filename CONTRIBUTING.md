@@ -79,12 +79,12 @@ license = "MIT"
 homepage = "https://github.com/your-name/your-client"
 source_repository = "your-name/your-client"
 executable = "client.exe"
-assets_dir = "assets"
+# assets_dir = "assets"  # 可选：仅需要外部运行时资源的客户端
 official = false
 description = "AIP v1 compatible client."
 ```
 
-后端将 `kind` 改为 `backend`，`executable` 改为 `backend.exe`，并删除 `assets_dir`。
+单文件客户端省略 `assets_dir`；需要外部资源目录的客户端保留该字段。后端将 `kind` 改为 `backend`，`executable` 改为 `backend.exe`，并删除 `assets_dir`。
 
 ## 6. 提交 PR
 

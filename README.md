@@ -80,7 +80,7 @@ https://gh.meali.top/https://github.com/.../releases/download/...
 
 新增前端、后端或 stub 前，请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-- 前端（client）必须提供 AIP v1 兼容的 `client.exe`，资源放在 ZIP 根目录的 `assets/`。
+- 前端（client）必须提供 AIP v1 兼容的 `client.exe`。Rune 等单文件客户端可省略 `assets_dir`；只有需要外部运行时资源的客户端才在 ZIP 根目录提供 `assets/` 并声明该字段。
 - 后端（backend）必须提供 AIP v1 兼容的 `backend.exe`。
 - 制品必须是普通 ZIP，不允许路径穿越、加密条目或符号链接。
 - 组件必须声明实际使用的开源许可证，并保证有权分发二进制。
