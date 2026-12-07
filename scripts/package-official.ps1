@@ -17,11 +17,11 @@ New-Item -ItemType Directory -Force -Path $StageRoot | Out-Null
 
 if (-not $SkipBuild) {
     Write-Host "Building voidbackend..."
-    cargo build --release --manifest-path (Join-Path $Workspace "voidbackend/Cargo.toml")
+    cargo build --release --locked --manifest-path (Join-Path $Workspace "voidbackend/Cargo.toml")
     if ($LASTEXITCODE -ne 0) { throw "voidbackend build failed: $LASTEXITCODE" }
 
     Write-Host "Building stub..."
-    cargo build --release --manifest-path (Join-Path $Workspace "stub/Cargo.toml")
+    cargo build --release --locked --manifest-path (Join-Path $Workspace "stub/Cargo.toml")
     if ($LASTEXITCODE -ne 0) { throw "stub build failed: $LASTEXITCODE" }
 
     Write-Host "Building voidclient..."
